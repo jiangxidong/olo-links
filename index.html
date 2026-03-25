@@ -29,12 +29,6 @@
             color: #666;
             margin-bottom: 12px;
         }
-        .pairing-hint {
-            font-size: 15px;
-            color: #999;
-            margin-bottom: 40px;
-            display: none;
-        }
         .app-btn {
             display: inline-block;
             padding: 16px 36px;
@@ -94,27 +88,11 @@
         }
         .contact a { color: #E8836B; text-decoration: none; }
     </style>
-    <script>
-        // If opened via pairing deep link, try custom scheme fallback
-        (function() {
-            var params = new URLSearchParams(window.location.search);
-            var code = params.get('code');
-            if (code && window.location.pathname === '/pair') {
-                document.addEventListener('DOMContentLoaded', function() {
-                    var hint = document.getElementById('pairing-hint');
-                    if (hint) hint.style.display = 'block';
-                });
-                window.location.href = 'ourlittleone://pair?code=' + encodeURIComponent(code);
-            }
-        })();
-    </script>
 </head>
 <body>
     <div class="container">
         <h1>Our Little One</h1>
         <p class="subtitle">Pregnancy companion for couples</p>
-        <p class="pairing-hint" id="pairing-hint">If the app didn't open automatically, please download it first.</p>
-
         <!-- TODO: Replace YOUR_APP_ID with actual App Store ID after release -->
         <a class="app-btn" href="https://apps.apple.com/app/idYOUR_APP_ID">Download on the App Store</a>
 

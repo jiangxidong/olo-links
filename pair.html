@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join me on Our Little One</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #FFF5F0;
+            color: #2C2C2C;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 80px 24px;
+            text-align: center;
+        }
+        .icon { font-size: 48px; margin-bottom: 24px; }
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #E8836B;
+        }
+        .subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+        .app-btn {
+            display: inline-block;
+            padding: 16px 36px;
+            background: #E8836B;
+            color: white;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(232,131,107,0.3);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .app-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(232,131,107,0.4);
+        }
+        .footer {
+            margin-top: 48px;
+            font-size: 14px;
+            color: #999;
+        }
+        .footer a { color: #E8836B; text-decoration: none; }
+    </style>
+    <script>
+        // Try opening the app via custom URL scheme
+        (function() {
+            var params = new URLSearchParams(window.location.search);
+            var code = params.get('code');
+            if (code) {
+                window.location.href = 'ourlittleone://pair?code=' + encodeURIComponent(code);
+            }
+        })();
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">&#x1F517;</div>
+        <h1>Our Little One</h1>
+        <p class="subtitle">Your partner invited you to connect on Our Little One — a pregnancy companion for couples.</p>
+
+        <!-- TODO: Replace YOUR_APP_ID with actual App Store ID after release -->
+        <a class="app-btn" href="https://apps.apple.com/app/idYOUR_APP_ID">Download on the App Store</a>
+
+        <p class="footer">Already have the app? <a href="/">Learn more</a></p>
+    </div>
+</body>
+</html>
