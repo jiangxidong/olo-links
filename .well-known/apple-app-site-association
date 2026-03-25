@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "WXS8WRSCM3.com.JTech.OLO",
+        "paths": ["/pair", "/pair?*", "/pair/*"]
+      }
+    ]
+  }
+}

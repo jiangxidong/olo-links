@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Little One — Legal</title>
+    <title>Our Little One</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -27,21 +27,58 @@
         .subtitle {
             font-size: 16px;
             color: #666;
+            margin-bottom: 12px;
+        }
+        .pairing-hint {
+            font-size: 15px;
+            color: #999;
+            margin-bottom: 40px;
+            display: none;
+        }
+        .app-btn {
+            display: inline-block;
+            padding: 16px 36px;
+            background: #E8836B;
+            color: white;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(232,131,107,0.3);
+            transition: transform 0.15s, box-shadow 0.15s;
             margin-bottom: 48px;
+        }
+        .app-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(232,131,107,0.4);
+        }
+        .divider {
+            width: 48px;
+            height: 1px;
+            background: #E8D5CF;
+            margin: 0 auto 32px;
+        }
+        .legal-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
         }
         .links {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 12px;
         }
         .links a {
             display: block;
-            padding: 16px 24px;
+            padding: 14px 24px;
             background: white;
             border-radius: 12px;
             text-decoration: none;
             color: #2C2C2C;
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 500;
             box-shadow: 0 1px 3px rgba(0,0,0,0.08);
             transition: transform 0.15s, box-shadow 0.15s;
@@ -57,14 +94,35 @@
         }
         .contact a { color: #E8836B; text-decoration: none; }
     </style>
+    <script>
+        // If opened via pairing deep link, try custom scheme fallback
+        (function() {
+            var params = new URLSearchParams(window.location.search);
+            var code = params.get('code');
+            if (code && window.location.pathname === '/pair') {
+                document.addEventListener('DOMContentLoaded', function() {
+                    var hint = document.getElementById('pairing-hint');
+                    if (hint) hint.style.display = 'block';
+                });
+                window.location.href = 'ourlittleone://pair?code=' + encodeURIComponent(code);
+            }
+        })();
+    </script>
 </head>
 <body>
     <div class="container">
         <h1>Our Little One</h1>
-        <p class="subtitle">Legal Information</p>
+        <p class="subtitle">Pregnancy companion for couples</p>
+        <p class="pairing-hint" id="pairing-hint">If the app didn't open automatically, please download it first.</p>
+
+        <!-- TODO: Replace YOUR_APP_ID with actual App Store ID after release -->
+        <a class="app-btn" href="https://apps.apple.com/app/idYOUR_APP_ID">Download on the App Store</a>
+
+        <div class="divider"></div>
+        <p class="legal-title">Legal</p>
         <div class="links">
-            <a href="/olo-legal/privacy-policy">Privacy Policy</a>
-            <a href="/olo-legal/terms-of-service">Terms of Service</a>
+            <a href="/privacy-policy/">Privacy Policy</a>
+            <a href="/terms-of-service/">Terms of Service</a>
         </div>
         <p class="contact">Questions? Contact us at <a href="mailto:jtech.dev29@gmail.com">jtech.dev29@gmail.com</a></p>
     </div>
